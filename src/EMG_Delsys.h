@@ -12,7 +12,7 @@
 #include "stdafx.h" //Delsys SDK
 #include <chrono>
 #include <ctime>
-#include "OpenSimFileLogger.h"
+#include "CeinmsFileLogger.h"
 #include "EMGPreProcessing.h"
 #include <thread>
 #include <mutex>
@@ -159,7 +159,7 @@ protected:
 	std::string ip;
 	std::string port;
 
-	OpenSimFileLogger<int>* _logger;
+	CeinmsFileLogger<int>* _logger;
 
 	ExecutionEmgXml* _executionEmgXml;
 
