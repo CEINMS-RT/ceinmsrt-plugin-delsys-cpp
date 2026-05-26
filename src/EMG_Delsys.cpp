@@ -27,7 +27,7 @@ void EMGDelsys::init(std::string xmlName, std::string executionName)
 
 	//If we save the data create logger class
 	if (_record)
-		_logger = new OpenSimFileLogger<int>(_outDirectory);
+		_logger = new CeinmsFileLogger<int>(_outDirectory);
 	
 	//pointer to subject XML
 	std::auto_ptr<NMSmodelType> subjectPointer;
@@ -113,7 +113,6 @@ void EMGDelsys::init(std::string xmlName, std::string executionName)
 	if (_record)
 	{
 		_logger->addLog(Logger::Emgs, nameVect_);
-		_logger->addLog(Logger::EmgsFilter, nameVect_);
 	}
 
 	// Bool to stop thread
@@ -450,18 +449,6 @@ void EMGDelsys::filterEMG()
 			timeStampEMGFilt_ = timeVector;
 			DataMutex_.unlock();
 
-			
-
-			//Save data to file
-			if (_record)
-			{
-				loggerMutex_.lock();
-				for (int cpt = 0; cpt < emgVectorFilt.size(); cpt++)
-				{
-					_logger->log(Logger::EmgsFilter, timeVector[cpt], emgVectorFilt[cpt]);
-				}
-				loggerMutex_.unlock();
-			}
 		}
 	}
 }
